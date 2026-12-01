@@ -1,26 +1,262 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* RescueTap design tokens (from the "RescueTap Org Overview" design canvas) */
+@theme {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-poppins), var(--font-inter), sans-serif;
+
+  --color-brand: #de2a32;
+  --color-brand-dark: #b71c24;
+  --color-brand-soft: #fdeded;
+  --color-brand-tint: #fff7f7;
+  --color-brand-line: #fbd0d2;
+
+  --color-ink: #101828;
+  --color-ink-2: #344054;
+  --color-muted: #475467;
+  --color-subtle: #667085;
+  --color-faint: #98a2b3;
+
+  --color-line: #eceef2;
+  --color-line-2: #e4e7ec;
+  --color-line-3: #d0d5dd;
+  --color-row: #f2f4f7;
+  --color-canvas: #f4f5f7;
+  --color-panel: #f9fafb;
+
+  --color-ok: #12b76a;
+  --color-ok-strong: #079455;
+  --color-ok-ink: #067647;
+  --color-ok-soft: #ecfdf3;
+  --color-warn: #f5a30b;
+  --color-warn-ink: #b54708;
+  --color-warn-soft: #fffaeb;
+  --color-danger-ink: #b42318;
+  --color-danger-soft: #fef3f2;
+  --color-orange: #f97316;
+  --color-critical: #8a1218;
+  --color-navy: #1e2a78;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    margin: 0;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  button,
+  select,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.12s;
+  }
+  .btn-p {
+    background: var(--color-brand);
+    color: #fff;
+  }
+  .btn-p:not(:disabled):hover {
+    background: var(--color-brand-dark);
+  }
+  .btn-g {
+    background: #fff;
+    color: var(--color-ink-2);
+    border-color: var(--color-line-2);
+  }
+  .btn-g:not(:disabled):hover {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+  }
+  .btn-ok {
+    background: var(--color-ok-strong);
+    color: #fff;
+  }
+  .btn-ok:not(:disabled):hover {
+    background: var(--color-ok-ink);
+  }
+  .btn-shadow {
+    box-shadow: 0 6px 14px -6px rgba(222, 42, 50, 0.6);
+  }
+  .inp {
+    width: 100%;
+    box-sizing: border-box;
+    height: 42px;
+    padding: 0 14px;
+    border: 1px solid var(--color-line-3);
+    border-radius: 12px;
+    background: #fff;
+    font-size: 14px;
+    color: var(--color-ink);
+    outline: none;
+  }
+  .inp:focus {
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 4px rgba(222, 42, 50, 0.12);
+  }
+  .inp[aria-invalid="true"] {
+    border-color: #f04438;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--color-subtle);
+    text-transform: uppercase;
+  }
+  .ghost-hover:not(:disabled):hover {
+    background: var(--color-canvas);
+  }
+  .row-hover:hover {
+    background: var(--color-panel);
+  }
+  .sk {
+    background: linear-gradient(90deg, #eceef2 25%, #f6f7f9 37%, #eceef2 63%);
+    background-size: 400% 100%;
+    animation: sk 1.3s ease infinite;
+    border-radius: 10px;
+  }
+  .spin {
+    width: 16px;
+    height: 16px;
+    box-sizing: border-box;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  .spin-dark {
+    border-color: rgba(16, 24, 40, 0.2);
+    border-top-color: var(--color-ink);
+  }
+  .pulse-dot {
+    animation: rtpulse 1.8s infinite;
+  }
+  .ring-pulse {
+    animation: rtring 2s ease-out infinite;
+  }
+  .toast-in {
+    animation: tin 0.2s ease-out;
+  }
+  .sr-only-x {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@keyframes sk {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes tin {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes din {
+  from {
+    transform: translateX(32px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes scan {
+  0% {
+    top: 12%;
+  }
+  50% {
+    top: 84%;
+  }
+  100% {
+    top: 12%;
+  }
+}
+@keyframes rtpulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(222, 42, 50, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(222, 42, 50, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(222, 42, 50, 0);
+  }
+}
+@keyframes rtring {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes rtplay {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
